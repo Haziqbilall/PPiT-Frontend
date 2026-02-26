@@ -1,38 +1,74 @@
 function Leadership() {
-    const leaders = [
-        { name: "Haziq Bilal", role: "CEO", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Mamoon Chishti", role: "CTO", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Sarem Waheed", role: "COO", image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000&auto=format&fit=crop" },
-        { name: "Taha Ali", role: "CFO", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" }
-    ];
+  const leaders = [
+    {
+      name: "Haziq Bilal",
+      role: "CEO",
+      icon: "icon-user",
+      description:
+        "As the CEO of IndusIoT, I drive the overarching vision and strategic direction of the company. My goal is to revolutionize the industrial IoT landscape by building a platform rooted in trust, efficiency, and uncompromising quality. I focus on leading our exceptional team, forging key partnerships, and ensuring that every product and business decision we make aligns with our core mission of bringing reliable, seamless services to Industry 4.0.",
+    },
+    {
+      name: "Mamoon Chishti",
+      role: "CTO",
+      icon: "icon-code",
+      description:
+        "As the CTO and Technical Lead, I architect IndusIoT's platform infrastructure from the ground up. My focus is on building a robust, secure, and highly scalable technology stack that ensures a seamless, frictionless experience for our users. By prioritizing platform performance and reliability, I design efficient, maintainable technical solutions that directly power our core mission of connecting industries with dependable IoT services.",
+    },
+    {
+      name: "Sarem Waheed",
+      role: "COO",
+      icon: "icon-clipboard-check",
+      description:
+        "As the COO, I am the bridge between IndusIoT's strategic goals and our day-to-day execution. I oversee daily operations, optimize service workflows, and ensure that our processes are structured for maximum efficiency. By relying on data-driven decision-making and rigorous operational standards, I make sure our execution is flawless and that our service delivery remains consistently high for every client.",
+    },
+    {
+      name: "Taha Ali",
+      role: "CFO",
+      icon: "icon-trending-up",
+      description:
+        "I serve as the CFO, bridging the gap between financial strategy and dynamic business growth. I oversee our budgeting and cash flow while ensuring our payment systems remain completely transparent and secure—a critical factor in building client trust. By leading data-backed financial initiatives, I drive sustainable revenue streams, aligning our financial health with scalable business expansion.",
+    },
+  ];
 
-    return (
-        <section id="leadership" className="section-padding bg-[var(--bg-card)]">
-            <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold text-white">Executive Leadership</h2>
-                    <p className="text-slate-400 mt-4">The team driving the industrial revolution.</p>
-                </div>
+  return (
+    <section id="leadership" className="section-padding bg-[var(--bg-card)]">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-white">
+            Executive Leadership
+          </h2>
+          <p className="text-slate-400 mt-4">
+            The team driving the industrial revolution.
+          </p>
+        </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {leaders.map((leader, idx) => (
-                        <div key={idx} className="group bg-[var(--bg-dark)] rounded-sm overflow-hidden border border-slate-800 hover:border-[var(--primary)] transition-all duration-300">
-                            <div className="aspect-square overflow-hidden bg-slate-800 relative">
-                                <img src={leader.image} alt={leader.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
-                                <div className="absolute inset-0 bg-[var(--primary)] mix-blend-overlay opacity-0 group-hover:opacity-40 transition-opacity"></div>
-                            </div>
-                            <div className="p-6 text-center">
-                                <h3 className="text-xl font-bold text-white">{leader.name}</h3>
-                                <div className="text-[var(--accent)] text-sm font-medium mt-1">{leader.role}</div>
-                                <div className="flex justify-center space-x-3 mt-4">
-                                    <a href="#" className="text-slate-500 hover:text-white"><div className="icon-linkedin text-lg"></div></a>
-                                    <a href="#" className="text-slate-500 hover:text-white"><div className="icon-twitter text-lg"></div></a>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {leaders.map((leader, idx) => (
+            <div key={idx} className="card">
+              <div className="flex items-start gap-4">
+                <div className="flex-shrink-0">
+                  <div className="w-14 h-14 bg-slate-700 rounded-lg flex items-center justify-center">
+                    <div
+                      className={`${leader.icon} text-[var(--accent)] text-2xl`}
+                    ></div>
+                  </div>
                 </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold text-white">
+                    {leader.name}
+                  </h3>
+                  <div className="text-[var(--accent)] text-sm font-medium mt-1 mb-3">
+                    {leader.role}
+                  </div>
+                  <p className="text-[var(--text-muted)] text-sm leading-relaxed">
+                    {leader.description}
+                  </p>
+                </div>
+              </div>
             </div>
-        </section>
-    );
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
