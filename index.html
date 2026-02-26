@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IndusIoT | Industrial IoT Platform for Industry 4.0</title>
+    <meta
+      name="description"
+      content="IndusIoT is a Platform-as-a-Service built for industrial environments. Scalable secure infrastructure for manufacturing and agriculture."
+    />
+    <meta
+      name="keywords"
+      content="Industrial IoT, IIoT, MQTT, Time-series DB, Manufacturing, Agriculture, Smart Factory"
+    />
+    <meta
+      property="og:title"
+      content="IndusIoT | Bridging Legacy Machines and Future Insights"
+    />
+    <meta
+      property="og:description"
+      content="Enterprise-grade PaaS for Industry 4.0. Connect millions of sensors securely."
+    />
+    <meta name="twitter:title" content="IndusIoT | Industrial IoT Platform" />
+    <meta
+      name="twitter:description"
+      content="Enterprise-grade PaaS for Industry 4.0."
+    />
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css"
+      rel="stylesheet"
+    />
+
+    <style type="text/tailwindcss">
+      @layer theme {
+        :root {
+          --primary: #4682b4; /* Steel Blue */
+          --primary-dark: #315b7d;
+          --accent: #00e676; /* Electric Green */
+          --accent-glow: rgba(0, 230, 118, 0.3);
+          --bg-dark: #0f172a; /* Slate 900 */
+          --bg-card: #1e293b; /* Slate 800 */
+          --text-main: #f8fafc; /* Slate 50 */
+          --text-muted: #94a3b8; /* Slate 400 */
+        }
+      }
+
+      @layer base {
+        body {
+          @apply bg-[var(--bg-dark)] text-[var(--text-main)] font-sans antialiased;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+          @apply tracking-tight font-semibold;
+        }
+      }
+
+      @layer components {
+        .btn {
+          @apply inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[var(--bg-dark)];
+        }
+        .btn-primary {
+          @apply bg-[var(--primary)] text-white hover:bg-[var(--primary-dark)] focus:ring-[var(--primary)];
+        }
+        .btn-accent {
+          @apply bg-[var(--accent)] text-[var(--bg-dark)] font-bold hover:brightness-110 shadow-[0_0_15px_var(--accent-glow)];
+        }
+        .btn-outline {
+          @apply border border-[var(--text-muted)] text-[var(--text-main)] hover:border-[var(--accent)] hover:text-[var(--accent)] bg-transparent;
+        }
+        .card {
+          @apply bg-[var(--bg-card)] border border-slate-700 p-6 rounded-sm hover:border-[var(--primary)] transition-colors duration-300;
+        }
+        .section-padding {
+          @apply py-20 px-4 sm:px-6 lg:px-8;
+        }
+        .nav-link {
+          @apply text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-300;
+        }
+        .nav-link.active {
+          @apply text-[var(--accent)];
+        }
+      }
+
+      @layer utilities {
+        .text-glow {
+          text-shadow: 0 0 10px var(--accent-glow);
+        }
+        .animate-fade-in {
+          animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Shared Components -->
+    <script type="text/babel" src="components/Layout.js"></script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/Footer.js"></script>
+
+    <!-- Page Specific Components -->
+    <script type="text/babel" src="components/home/Hero.js"></script>
+    <script type="text/babel" src="components/home/About.js"></script>
+    <script type="text/babel" src="components/home/Problem.js"></script>
+    <script type="text/babel" src="components/home/Markets.js"></script>
+    <script type="text/babel" src="components/home/Leadership.js"></script>
+
+    <!-- App Entry -->
+    <script type="text/babel" src="js/app.js"></script>
+  </body>
+</html>
